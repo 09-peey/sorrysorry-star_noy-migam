@@ -696,9 +696,9 @@
       animation: 짤다가오기 2s ease-out forwards;
     }
     @keyframes 짤다가오기 {
-      0%   { transform: translate(-50%, -50%) scale(0.05) rotate(-20deg); opacity: 0.5; }
-      35%  { transform: translate(-50%, -50%) scale(1.1) rotate(3deg); opacity: 0.5; }
-      75%  { transform: translate(-50%, -50%) scale(1) rotate(0); opacity: 0.5; }
+      0%   { transform: translate(-50%, -50%) scale(0.05) rotate(-20deg); opacity: 0.9; }
+      35%  { transform: translate(-50%, -50%) scale(1.1) rotate(3deg); opacity: 0.55; }
+      75%  { transform: translate(-50%, -50%) scale(1) rotate(0); opacity: 0.25; }
       100% { transform: translate(-50%, -50%) scale(1.6) rotate(0); opacity: 0; }
     }
     /* ===== 가짜 광고 ===== */
@@ -1261,14 +1261,14 @@
       setTimeout(알림, 3000);
       setInterval(알림, 8000);
     })();
-    // 위대한!/대단한! 스티커: 누를 때 20% 확률로 경고문 짤, 누를수록 빨리 흔들리다 다섯 번째에 떨어짐
+    // 위대한!/대단한! 스티커: 누를 때 7% 확률로 경고문 짤, 누를수록 빨리 흔들리다 다섯 번째에 떨어짐
     document.querySelectorAll('.도장').forEach(function (도장) {
       var 횟수 = 0, 빠르기 = [1.2, 0.6, 0.3, 0.15, 0.08];   // 누를수록 더 미친듯이 흔들림
       도장.addEventListener('click', function (e) {
         e.stopPropagation();
         if (도장.떨어지는중) return;
         횟수 += 1;
-        if (Math.random() < 0.2) {   // 20% 확률로 "감히 나를 떼?" 경고문
+        if (Math.random() < 0.07) {   // 7% 확률로 "감히 나를 떼?" 경고문
           var 짤 = document.createElement('img');
           짤.className = '날아오는짤';
           짤.src = 'zzal3.png';
