@@ -8,11 +8,13 @@
   <meta property="og:title" content="사과사과별 (스팸 사이트 아닙니다)">
   <meta property="og:description" content="스팸 사이트 아닙니다. 미감정병 걸리는 사과사과별입니다.">
   <!-- 배포 후 아래 주소를 내 GitHub Pages 주소로 바꾸기 (끝에 /og-image.png 붙이기) -->
- <meta property="og:image" content="https://09-peey.github.io/sorrysorry-star_noy-migam/og-image.png">
+  <meta property="og:image" content="https://09-peey.github.io/sorrysorry-star_noy-migam/og-image.png">
   <style>
     /* 하트 나비 감성 손글씨 불러오기 (인터넷 필요) */
     @import url('https://fonts.googleapis.com/css2?family=Single+Day&family=Nanum+Gothic:wght@400;800&family=Song+Myung&display=swap');
     @import url('https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css');
+    /* 화면 크기 맞춤: 67% 배율로 보던 모양 그대로 어디서든 */
+    :root { --z: 1; --vw: calc(1vw / var(--z)); --vh: calc(1vh / var(--z)); }
 
     body {
       overflow-x: hidden;
@@ -29,8 +31,8 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 200vw;
-      height: 100vh;
+      width: calc(200 * var(--vw));
+      height: calc(100 * var(--vh));
       z-index: -1;
       /* 유피 색 한 바퀴를 두 번 이어 붙여서, 끝과 처음이 같아 끊김 없이 돎 */
       background: linear-gradient(90deg, rgb(171, 29, 29), orange, rgb(120, 167, 150), rgb(167, 131, 0), cyan, rgb(62, 9, 81), magenta, red, rgb(94, 77, 44), yellow, rgb(0, 255, 0), cyan, rgb(35, 35, 108), rgb(104, 228, 143), rgb(115, 22, 22), rgb(171, 29, 29), orange, rgb(120, 167, 150), rgb(167, 131, 0), cyan, rgb(62, 9, 81), magenta, red, rgb(94, 77, 44), yellow, rgb(0, 255, 0), cyan, rgb(35, 35, 108), rgb(104, 228, 143), rgb(115, 22, 22), rgb(171, 29, 29));
@@ -66,10 +68,10 @@
     }
     /* 오른쪽에서 들어와 가운데서 존나 빠르게 두 바퀴, 아무 일 없는 척 계속 감 */
     @keyframes 흐르기 {
-      0%   { transform: translateX(100vw) rotate(0deg); }
+      0%   { transform: translateX(calc(100 * var(--vw))) rotate(0deg); }
       45%  { transform: translateX(0) rotate(0deg); }
       52%  { transform: translateX(0) rotate(720deg); }
-      100% { transform: translateX(-100vw) rotate(720deg); }
+      100% { transform: translateX(calc(-100 * var(--vw))) rotate(720deg); }
     }
 
     /* 글씨 누르면 도는 용 */
@@ -137,7 +139,7 @@
 
     @keyframes 무지개 {
       from { transform: translateX(0); }
-      to   { transform: translateX(-100vw); }
+      to   { transform: translateX(-50%); }   /* 자기 폭의 절반 = 끊김 없이 */
     }
     @keyframes 빙글 {
       from { transform: rotate(0deg); }
@@ -238,7 +240,7 @@
       font-family: "Gulim", "굴림", "Nanum Gothic";
       font-weight: bold;
       font-size: 100px;
-      color: rgb(255, 0, 0);
+      color: black;
       /* 삐죽삐죽 별 모양 */
       clip-path: polygon(50% 0%, 60% 22%, 82% 6%, 78% 30%, 100% 32%, 84% 50%, 100% 68%, 78% 70%, 84% 94%, 60% 78%, 50% 100%, 40% 78%, 16% 94%, 22% 70%, 0% 68%, 16% 50%, 0% 32%, 22% 30%, 18% 6%, 40% 22%);
     }
@@ -282,7 +284,7 @@
     /* 쾅!: 화질 구린 느낌 (뭉개지고 번진 글씨) */
     .삐죽 {
       font-family: "Gungsuh", "궁서", "Song Myung" !important;
-      color: rgb(40, 40, 40) !important;
+      color: red !important;   /* 쾅! 빨간색 (예전엔 여기 !important 때문에 다른 데서 바꿔도 안 바뀌었음) */
       text-shadow: 2px 1px 0 rgba(80,80,80,0.6), -1px 2px 0 rgba(120,120,0,0.5), 3px -1px 1px rgba(0,0,0,0.3);
     }
     .삐죽 span { filter: blur(1.6px) contrast(1.4); }
@@ -411,7 +413,7 @@
 
       .날아오는사과 { font-size: 200px; }
 
-      .안내상자 { padding: 20px 22px; max-width: 88vw; }
+      .안내상자 { padding: 20px 22px; max-width: calc(88 * var(--vw)); }
       .안내상자 h2 { font-size: 28px; }
       .안내상자 li { font-size: 17px; margin: 8px 0; }
       .시작 { font-size: 24px; padding: 10px 36px; }
@@ -601,8 +603,8 @@
       position: fixed; left: 50%; top: 50%; z-index: 5000;
       transform: translate(-50%, -50%);
       font-family: "Galmuri11", "Galmuri9", "DungGeunMo", monospace;
-      font-size: min(12vw, 40vh); line-height: 1.05; color: #0019ff; white-space: pre-line;
-      width: 96vw; text-align: center; word-break: keep-all;
+      font-size: min(calc(12 * var(--vw)), calc(40 * var(--vh))); line-height: 1.05; color: #0019ff; white-space: pre-line;
+      width: calc(96 * var(--vw)); text-align: center; word-break: keep-all;
       text-shadow: 5px 5px 0 white, -5px -5px 0 white, 5px -5px 0 white, -5px 5px 0 white;
       -webkit-font-smoothing: none; font-smooth: never;
       pointer-events: none;
@@ -660,7 +662,36 @@
       cursor: pointer; box-sizing: border-box;
     }
     @media (max-width: 700px) { .물음표 { width: 44px; height: 44px; font-size: 26px; border-width: 4px; bottom: 40px; left: 10px; } }
+    /* 미감정병ON: 화면 높이에 맞춰서 O N까지 안 잘리게 */
+    .세로띠 span { font-size: min(120px, calc((100 * var(--vh) - 190px) / 6.8)) !important; }
+    @media (max-width: 700px) {
+      .세로띠 span { font-size: min(52px, calc((100 * var(--vh) - 150px) / 6.8)) !important; }
+      .삐죽감싸기 { top: 60%; right: 2%; }   /* 폰: 사과사과별 안 가리게 으아아악 오른쪽 빈 곳으로 */
+      .구석 { font-size: 30px; bottom: 70px; }
+      .안내상자 { padding: 14px 16px; }
+      .창제목 { margin: -14px -16px 10px; font-size: 12px; }
+      .안내상자 h2 { font-size: 20px; }
+      .안내상자 li { font-size: 13px; margin: 5px 0; }
+      .안내상자 ol { padding-left: 20px; }
+      .시작 { font-size: 16px; padding: 6px 24px; margin-top: 14px; }
+      .스팸아님 { font-size: 12px; padding: 2px 8px; }
+      .던지기힌트 { font-size: 12px; }
+    }
   </style>
+  <script>
+    // 화면 크기 맞춤: 컴퓨터는 67% 배율 기준, 폰은 조금 더 작게
+    (function () {
+      function 맞추기() {
+        var w = window.innerWidth;
+        var z = w > 700 ? w / 2840 : Math.min(1, w / 560);
+        document.documentElement.style.zoom = z;
+        document.documentElement.style.setProperty('--z', z);
+        window.화면배율 = z;
+      }
+      맞추기();
+      window.addEventListener('resize', 맞추기);
+    })();
+  </script>
 </head>
 <body>
   <div class="물음표" id="물음표">?</div>
@@ -739,8 +770,8 @@
       var 반짝 = document.createElement('div');
       반짝.className = '반짝꼬리';
       반짝.textContent = ['✨', '⭐', '💫'][Math.floor(Math.random() * 3)];
-      반짝.style.left = e.clientX + 'px';
-      반짝.style.top = e.clientY + 'px';
+      반짝.style.left = (e.clientX / (window.화면배율 || 1)) + 'px';
+      반짝.style.top = (e.clientY / (window.화면배율 || 1)) + 'px';
       document.body.appendChild(반짝);
       반짝.addEventListener('animationend', function () { 반짝.remove(); });
     });
@@ -786,12 +817,17 @@
       // 회색 빈 곳 누르면: 안내창이 거기로 순간이동 + [어디가] 오류창
       안내.addEventListener('pointerdown', function (e) {
         if (e.target !== 안내) return;
-        기본x = e.clientX - window.innerWidth / 2;
-        기본y = e.clientY - window.innerHeight / 2;
+        기본x = (e.clientX - window.innerWidth / 2) / (window.화면배율 || 1);
+        기본y = (e.clientY - window.innerHeight / 2) / (window.화면배율 || 1);
         상자.style.transition = 'none';
         위치(기본x, 기본y);
-        오류띄우기(e.clientX, e.clientY);
-        if (제목줄나감()) { 노잼(); 날리기(기본x, 기본y, 기본x / 300 || 1, 기본y / 300); }
+        오류띄우기(e.clientX / (window.화면배율 || 1), e.clientY / (window.화면배율 || 1));
+        var r = 제목줄.getBoundingClientRect(), z = window.화면배율 || 1;          // 제목줄이 화면 밖이면 안쪽으로 당김
+        if (r.top < 0) 기본y -= r.top / z;
+        if (r.bottom > window.innerHeight) 기본y -= (r.bottom - window.innerHeight) / z;
+        if (r.left < 0) 기본x -= r.left / z;
+        if (r.right > window.innerWidth) 기본x -= (r.right - window.innerWidth) / z;
+        위치(기본x, 기본y);
       });
       var 오류층 = 3000;
       function 오류띄우기(x, y) {                               // 진짜 에러창처럼 계속 쌓임, ✕ 눌러야 꺼짐
@@ -820,7 +856,7 @@
       });
       제목줄.addEventListener('pointermove', function (e) {
         if (!잡는중) return;
-        dx = e.clientX - 시작x; dy = e.clientY - 시작y;
+        dx = (e.clientX - 시작x) / (window.화면배율 || 1); dy = (e.clientY - 시작y) / (window.화면배율 || 1);
         if (Math.abs(dx) + Math.abs(dy) > 8) 끌었나 = true;
         기록.push({ x: e.clientX, y: e.clientY, t: performance.now() });
         if (기록.length > 8) 기록.shift();
@@ -828,7 +864,7 @@
       });
       function 제목줄나감() {                                   // 잡을 제목줄이 화면 밖이면 못 잡으니까 나간 판정
         var r = 제목줄.getBoundingClientRect();
-        return r.top < 0 || r.bottom > window.innerHeight || r.right < 40 || r.left > window.innerWidth - 40;
+        return r.bottom < 8 || r.top > window.innerHeight - 8 || r.right < 50 || r.left > window.innerWidth - 50;   // 거의 다 나가서 못 잡을 때만
       }
       function 날리기(x0, y0, vx, vy) {
         var 방향 = vx >= 0 ? 1 : -1;
@@ -847,8 +883,8 @@
         var 알림 = document.createElement('div');
         알림.className = '안닫힘';
         알림.textContent = '이걸로 안 닫혀요';
-        알림.style.left = e.clientX + 'px';
-        알림.style.top = (e.clientY + 30) + 'px';
+        알림.style.left = (e.clientX / (window.화면배율 || 1)) + 'px';
+        알림.style.top = (e.clientY / (window.화면배율 || 1) + 30) + 'px';
         document.body.appendChild(알림);
         알림.addEventListener('animationend', function () { 알림.remove(); });
       });
@@ -963,28 +999,43 @@
         });
       });
     })();
-    // 어디든 클릭하면 별 터짐 + 클릭함!
-    document.addEventListener('pointerdown', function (e) {
-      for (var i = 0; i < 8; i++) {
-        var 각도 = (Math.PI * 2 / 8) * i;
-        var 별 = document.createElement('div');
-        별.className = '터지는별';
-        별.textContent = '⭐';
-        별.style.left = e.clientX + 'px';
-        별.style.top = e.clientY + 'px';
-        별.style.setProperty('--x', Math.cos(각도) * 70 + 'px');
-        별.style.setProperty('--y', Math.sin(각도) * 70 + 'px');
-        document.body.appendChild(별);
-        별.addEventListener('animationend', function () { this.remove(); });
+    // 어디든 클릭하면 별 터짐 + 클릭함! / 꾹 누르고 있으면 계속 터짐
+    (function () {
+      function 터뜨리기(x, y) {
+        var z = window.화면배율 || 1;
+        for (var i = 0; i < 8; i++) {
+          var 각도 = (Math.PI * 2 / 8) * i;
+          var 별 = document.createElement('div');
+          별.className = '터지는별';
+          별.textContent = '⭐';
+          별.style.left = (x / z) + 'px';
+          별.style.top = (y / z) + 'px';
+          별.style.setProperty('--x', Math.cos(각도) * 70 + 'px');
+          별.style.setProperty('--y', Math.sin(각도) * 70 + 'px');
+          document.body.appendChild(별);
+          별.addEventListener('animationend', function () { this.remove(); });
+        }
+        var 글 = document.createElement('div');
+        글.className = '클릭함';
+        글.textContent = '클릭함!';
+        글.style.left = (x / z) + 'px';
+        글.style.top = (y / z) + 'px';
+        document.body.appendChild(글);
+        글.addEventListener('animationend', function () { 글.remove(); });
       }
-      var 글 = document.createElement('div');
-      글.className = '클릭함';
-      글.textContent = '클릭함!';
-      글.style.left = e.clientX + 'px';
-      글.style.top = e.clientY + 'px';
-      document.body.appendChild(글);
-      글.addEventListener('animationend', function () { 글.remove(); });
-    });
+      var 지금x = 0, 지금y = 0, 반복 = null;
+      document.addEventListener('pointerdown', function (e) {
+        지금x = e.clientX; 지금y = e.clientY;
+        터뜨리기(지금x, 지금y);
+        clearInterval(반복);
+        반복 = setInterval(function () { 터뜨리기(지금x, 지금y); }, 250);
+      }, true);
+      document.addEventListener('pointermove', function (e) { 지금x = e.clientX; 지금y = e.clientY; }, true);
+      function 그만() { clearInterval(반복); 반복 = null; }
+      document.addEventListener('pointerup', 그만, true);
+      document.addEventListener('pointercancel', 그만, true);
+      window.addEventListener('blur', 그만);
+    })();
   </script>
 </body>
 </html>
