@@ -677,13 +677,153 @@
       .스팸아님 { font-size: 12px; padding: 2px 8px; }
       .던지기힌트 { font-size: 12px; }
     }
+    @media (max-width: 700px) { .노잼 { font-size: calc(9 * var(--vw)); } }   /* 폰에서 노잼 글씨 화면 밖으로 안 나가게 */
+    /* 누를 수 있는 것 위에선 손가락 대신 청사과 커서 */
+    a, button, .글자, .다음, .삐죽, .세로띠, .가운데, .구석, .코멘트띠, .물음표, .시작,
+    .창제목, .창닫기, .어디가닫기, .어디가확인, .안내상자.잡을수있음 .창제목, .광고, .광고닫기, .광고C닫기, .광고C버튼, .웹발신닫기, .고양이닫기 {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><text x='0' y='32' font-size='32'>🍏</text></svg>") 8 8, auto !important;
+    }
+    /* 전설의 짤: 화면으로 확 다가왔다 사라짐 */
+    .날아오는짤 {
+      position: fixed; left: 50%; top: 50%; z-index: 3000;
+      width: min(900px, calc(90 * var(--vw)));
+      border: 8px solid white; box-shadow: 0 0 0 6px red;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.05) rotate(-20deg);
+      animation: 짤다가오기 2s ease-out forwards;
+    }
+    @keyframes 짤다가오기 {
+      0%   { transform: translate(-50%, -50%) scale(0.05) rotate(-20deg); opacity: 1; }
+      35%  { transform: translate(-50%, -50%) scale(1.1) rotate(3deg); opacity: 1; }
+      75%  { transform: translate(-50%, -50%) scale(1) rotate(0); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.6) rotate(0); opacity: 0; }
+    }
+    /* ===== 가짜 광고 ===== */
+    .광고사과 {
+      position: relative; display: inline-block; flex: none;
+      width: var(--크기); height: var(--크기); border-radius: 50%;
+      background: var(--색); border: 3px solid black; box-sizing: border-box;
+    }
+    .광고사과::before { content: ''; position: absolute; left: 47%; top: -12px; width: 4px; height: 12px; background: #5a3200; }
+    .광고사과::after { content: ''; position: absolute; left: 55%; top: -13px; width: 15px; height: 9px; border-radius: 50%; background: #00aa00; }
+    .광고사과 i {
+      position: absolute; top: 28%; width: 3px; height: 26%;
+      background: black; animation: 눈깜빡 3s infinite;
+    }
+    .광고사과 i:first-child { left: 33%; }
+    .광고사과 i:last-child { right: 33%; }
+    @keyframes 눈깜빡 {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    .광고 {
+      position: fixed; z-index: 3; width: 728px; height: 90px; box-sizing: border-box;
+      display: flex; align-items: center; gap: 14px; padding: 0 16px;
+      font-family: 굴림, Gulim, "Nanum Gothic", sans-serif; font-size: 20px;
+      cursor: pointer;
+    }
+    .광고닫기 {
+      position: absolute; right: 2px; top: 0; font-size: 12px; line-height: 14px;
+      background: white; color: black; border: 1px solid #888; padding: 0 3px;
+    }
+    .광고A {
+      left: 50%; bottom: 54px; transform: translateX(-50%);
+      background: yellow; color: black;
+      border-top: 8px dashed red; border-bottom: 8px dashed red;
+    }
+    .광고축하 { font-size: 28px; color: red; -webkit-text-stroke: 1px black; white-space: nowrap; animation: 깜빡광고 0.6s steps(1) infinite; }
+    .광고파랑 { color: blue; }
+    .광고글 { flex: 1; line-height: 1.35; }
+    .광고B {
+      right: 0; top: 52px; transform: scale(0.75); transform-origin: right top;
+      background: black; color: white; border: 4px solid #00ff00;
+    }
+    .광고초록 { color: #00ff00; font-size: 23px; }
+    .광고버튼 { background: red; color: yellow; border: 3px solid yellow; padding: 8px 10px; white-space: nowrap; font-weight: bold; animation: 깜빡광고 0.8s steps(1) infinite; }
+    @keyframes 깜빡광고 { 50% { opacity: 0.3; } }
+    .광고C {
+      position: fixed; left: 30%; top: 25%; z-index: 950; width: 300px; display: none;
+      background: #c0c0c0; border: 3px outset white; color: black;
+      font-family: 굴림, Gulim, "Nanum Gothic", sans-serif;
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+    }
+    .광고C.보임 { display: block; animation: 어디가 0.25s ease-out; }
+    .광고C제목 { display: flex; justify-content: space-between; align-items: center; background: #000080; color: white; font-size: 14px; font-weight: bold; padding: 3px 4px 3px 8px; }
+    .광고C닫기 { background: #c0c0c0; color: black; border: 2px outset white; padding: 0 5px; font-size: 12px; cursor: pointer; }
+    .광고C본문 { display: flex; align-items: center; gap: 14px; padding: 22px 16px 6px; font-size: 17px; }
+    .광고C본문 b { color: red; }
+    .광고C본문 em { font-style: normal; }
+    .광고C작게 { text-align: center; font-size: 15px; padding: 6px; }
+    .광고C버튼 { margin: 10px auto 16px; width: 170px; text-align: center; padding: 8px; border: 3px outset white; font-size: 17px; cursor: pointer; }
+    .광고C버튼:active, .광고C닫기:active { border-style: inset; }
+    @media (max-width: 700px) {
+      .광고 { transform: scale(0.45); transform-origin: left top; }
+      .광고A { left: 0; bottom: 30px; transform: scale(0.5); transform-origin: left bottom; }
+      .광고B { transform: scale(0.45); transform-origin: right top; }
+      .광고C { left: 5%; }
+    }
+    /* 도장 스티커: 배너 테두리에 반쯤 걸쳐서 글씨 가림 */
+    .도장 {
+      position: absolute; z-index: 2; padding: 26px 34px;
+      background: linear-gradient(135deg, #ff0000, #ff8800 45%, #ffff00 70%, #ff00cc);
+      color: white; -webkit-text-stroke: 2px black; paint-order: stroke fill;
+      font-size: 24px; font-weight: bold; white-space: nowrap;
+      clip-path: polygon(100.0% 50.0%, 85.5% 56.3%, 97.0% 67.1%, 81.2% 68.0%, 88.3% 82.1%, 73.1% 77.6%, 75.0% 93.3%, 62.3% 83.8%, 58.7% 99.2%, 50.0% 86.0%, 41.3% 99.2%, 37.7% 83.8%, 25.0% 93.3%, 26.9% 77.6%, 11.7% 82.1%, 18.8% 68.0%, 3.0% 67.1%, 14.5% 56.3%, 0.0% 50.0%, 14.5% 43.7%, 3.0% 32.9%, 18.8% 32.0%, 11.7% 17.9%, 26.9% 22.4%, 25.0% 6.7%, 37.7% 16.2%, 41.3% 0.8%, 50.0% 14.0%, 58.7% 0.8%, 62.3% 16.2%, 75.0% 6.7%, 73.1% 22.4%, 88.3% 17.9%, 81.2% 32.0%, 97.0% 32.9%, 85.5% 43.7%);
+      transform: rotate(var(--돌기));
+      filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.5));
+      animation: 흔들흔들 1.2s ease-in-out infinite;
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><text x='0' y='32' font-size='32'>🍏</text></svg>") 8 8, auto !important;
+    }
+    .도장:nth-of-type(2n) { animation-delay: -0.6s; }
+    @keyframes 흔들흔들 {
+      0%, 100% { transform: rotate(calc(var(--돌기) - 6deg)) scale(1); }
+      50%      { transform: rotate(calc(var(--돌기) + 6deg)) scale(1.08); }
+    }
+    /* [Web발신] 알림: 오른쪽 아래에서 올라와서 안 닫으면 위로 계속 쌓임 */
+    .웹발신칸 {
+      position: fixed; right: -70px; bottom: 56px; z-index: 960;   /* 오른쪽이 화면 밖으로 좀 잘리게 */
+      display: flex; flex-direction: column-reverse; flex-wrap: wrap-reverse; gap: 0;
+      height: calc(100 * var(--vh) - 120px); align-content: flex-start; pointer-events: none;   /* 위까지 차면 왼쪽 줄로 넘어가서 쌓임 */
+    }
+    .웹발신 {
+      width: 330px; background: white; color: black;
+      border: 2px solid #555; border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      font-family: 굴림, Gulim, "Nanum Gothic", sans-serif;
+      animation: 올라옴 0.4s ease-out;
+      flex: none; pointer-events: auto; cursor: pointer;
+      margin: -48px 0 0 -110px;   /* 겹쳐서 쌓이게 */
+    }
+    .웹발신제목 {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #f0f0f0; border-bottom: 1px solid #ccc; padding: 4px 8px;
+      font-size: 14px; font-weight: bold; border-radius: 6px 6px 0 0;
+    }
+    .웹발신닫기 { cursor: pointer; padding: 0 6px; font-size: 16px; }   /* 화면 밖 잘린 쪽에 숨김 (아무 데나 누르면 꺼짐) */
+    .웹발신본문 { padding: 10px 12px; font-size: 15px; line-height: 1.4; word-break: break-all; white-space: pre-wrap; }   /* 깨진 글자 사이 공백 살리기 */
+    .웹발신본문 a { color: #1a5fff; text-decoration: underline; }
+    @keyframes 올라옴 { from { transform: translateY(120%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @media (max-width: 700px) { .웹발신 { width: 240px; } .웹발신본문 { font-size: 12px; } }
+    /* 고양이 광고 */
+    .고양이광고 {
+      position: fixed; right: 14px; top: 140px; z-index: 940; width: 220px;
+      background: #ffe6f2; border: 4px ridge hotpink; text-align: center;
+      font-family: 굴림, Gulim, "Nanum Gothic", sans-serif; color: black; padding: 8px;
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><text x='0' y='32' font-size='32'>🍏</text></svg>") 8 8, auto !important;
+    }
+    .고양이닫기 { position: absolute; right: 3px; top: 0; font-size: 11px; color: #888; padding: 0 3px; }
+    .고양이제목 { font-weight: bold; font-size: 20px; color: deeppink; }
+    .고양이그림 { width: 180px; height: 180px; object-fit: cover; margin: 6px 0; border: 3px solid deeppink; display: block; margin-left: auto; margin-right: auto; }
+    .고양이대체 { font-size: 110px; line-height: 150px; }
+    .고양이글 { font-size: 15px; }
+    @media (max-width: 700px) { .고양이광고 { transform: scale(0.55); transform-origin: right top; top: 90px; } }
   </style>
   <script>
     // 화면 크기 맞춤: 컴퓨터는 67% 배율 기준, 폰은 조금 더 작게
     (function () {
       function 맞추기() {
         var w = window.innerWidth;
-        var z = w > 700 ? w / 2840 : Math.min(1, w / 560);
+        var z = w > 700 ? w / 2840 : 1;   // 폰은 일부러 안 맞춤 (깨져 보이게, 사용법 창만 따로 작게)
         document.documentElement.style.zoom = z;
         document.documentElement.style.setProperty('--z', z);
         window.화면배율 = z;
@@ -695,6 +835,34 @@
 </head>
 <body>
   <div class="물음표" id="물음표">?</div>
+  <!-- 가짜 광고 3종 -->
+  <div class="광고 광고A">
+    <span class="광고닫기">✕</span>
+    <b class="광고축하">★축하합니다★</b>
+    <span class="도장" style="left:310px;top:-38px;--돌기:8deg">위대한!</span><span class="도장" style="left:470px;bottom:-40px;--돌기:-6deg">대단한!</span>
+    <span class="광고글"><span class="광고파랑">당신은 1,000,000번째 방문자 입니다!!</span><br>지금 클릭 하면 사과 를 드립니다 &gt;&gt;&gt;</span>
+    <span class="광고사과" style="--색:red;--크기:46px"><i></i><i></i></span>
+  </div>
+  <div class="광고 광고B">
+    <span class="광고닫기">✕</span>
+    <span class="광고사과" style="--색:#00cc3c;--크기:46px"><i></i><i></i></span>
+<span class="도장" style="left:170px;bottom:-40px;--돌기:-9deg">위대한!</span><span class="도장" style="left:390px;top:-38px;--돌기:7deg">대단한!</span>
+    <span class="광고글"><span class="광고초록">의사 들이 싫어하는 이 사과 의 비밀?!</span><br>하루 한개 먹으면 당신 은 사과 가 된다</span>
+    <span class="광고버튼">지금 바로 클릭</span>
+  </div>
+  <!-- 고양이 광고: 처음엔 손그림, 누르면 야옹 + 사진 랜덤 -->
+  <div class="고양이광고" id="고양이광고">
+    <span class="고양이닫기">✕</span><div class="고양이제목">귀여운 고양이를 보다</div>
+    <img class="고양이그림" src="cat.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'고양이대체',textContent:'🐱'}))">
+    <div class="고양이글">지금 클릭 하고 귀여움 을 받으 세요!!</div>
+  </div>
+  <div class="광고C" id="광고C">
+    <div class="광고C제목"><span>경고 - 사과 백신 2006</span><span class="광고C닫기">X</span></div>
+    <div class="광고C본문"><span class="광고사과" style="--색:red;--크기:52px"><i></i><i></i></span><span>당신 의 컴퓨터 에서<br><b>사과 <em id="사과수">3</em>개 가 감지 됨!!</b></span></div>
+    <div class="광고C작게">지금 즉시 치료 하지 않으면<br>미감정병 에 걸립니다</div>
+    <div class="광고C버튼" id="치료">지금 치료하기</div>
+  </div>
+  <div class="웹발신칸" id="웹발신칸"></div>
   <div class="안내" id="안내">
     <div class="안내상자">
       <div class="창제목" id="창제목"><span>🍎 사용법.txt - 메모장 (아님)</span><span class="창버튼">_ □ <span class="창닫기" id="창닫기">✕</span></span></div>
@@ -712,7 +880,7 @@
     </div>
   </div>
   <div class="세로띠"><span><em class="발광" style="animation-delay:0.0s">미</em><em class="발광" style="animation-delay:0.2s">감</em><em class="발광" style="animation-delay:0.4s">정</em><em class="발광" style="animation-delay:0.6s">병</em><em class="발광" style="animation-delay:0.8s">O</em><em class="발광" style="animation-delay:1.0s">N</em></span></div>
-  <div class="코멘트띠 위"><div class="흐름"><span>💢💢 제작자의 코멘트 💢💢 만들면서 어이가없고 😵‍💫 눈이 아파요 👁️👄👁️ 살려주세요 🆘🆘🆘 제가 미감정병이 왔어요 🤪🌈💫 디자이너와 여러명에게 자랑하면서 만들었습니다 💅✨👑 재능낭비는 이런 식으로 하는겁니다 💯🔥🔥 오로지 심심해서 만든 사이트 🥱🍎🍎 ★彡&nbsp;&nbsp;&nbsp;&nbsp;</span><span>💢💢 제작자의 코멘트 💢💢 만들면서 어이가없고 😵‍💫 눈이 아파요 👁️👄👁️ 살려주세요 🆘🆘🆘 제가 미감정병이 왔어요 🤪🌈💫 디자이너와 여러명에게 자랑하면서 만들었습니다 💅✨👑 재능낭비는 이런 식으로 하는겁니다 💯🔥🔥 오로지 심심해서 만든 사이트 🥱🍎🍎 ★彡&nbsp;&nbsp;&nbsp;&nbsp;</span></div></div>
+  <div class="코멘트띠 위"><div class="흐름"><span>[광고] 축하 합니다 당신 은 선택 되었습니다!!! 🎁 지금 바로 사과 를 무료 로 받으 세요 ✔✔ 이것은 스팸 이 아닙니다 확실 합니다 🙏 귀하 의 미감 이 위험 합니다 ⚠️ 클릭 하여 친구 에게 공유 하는 것은 행운 을 가져 옵니다 🍀 이 메세지 는 자동 으로 번역 되었습니다 ✉️&nbsp;&nbsp;&nbsp;&nbsp;</span><span>[광고] 축하 합니다 당신 은 선택 되었습니다!!! 🎁 지금 바로 사과 를 무료 로 받으 세요 ✔✔ 이것은 스팸 이 아닙니다 확실 합니다 🙏 귀하 의 미감 이 위험 합니다 ⚠️ 클릭 하여 친구 에게 공유 하는 것은 행운 을 가져 옵니다 🍀 이 메세지 는 자동 으로 번역 되었습니다 ✉️&nbsp;&nbsp;&nbsp;&nbsp;</span></div></div>
   <div class="코멘트띠 아래"><div class="흐름"><span>💢💢 제작자의 코멘트 💢💢 만들면서 어이가없고 😵‍💫 눈이 아파요 👁️👄👁️ 살려주세요 🆘🆘🆘 제가 미감정병이 왔어요 🤪🌈💫 디자이너와 여러명에게 자랑하면서 만들었습니다 💅✨👑 재능낭비는 이런 식으로 하는겁니다 💯🔥🔥 오로지 심심해서 만든 사이트 🥱🍎🍎 ★彡&nbsp;&nbsp;&nbsp;&nbsp;</span><span>💢💢 제작자의 코멘트 💢💢 만들면서 어이가없고 😵‍💫 눈이 아파요 👁️👄👁️ 살려주세요 🆘🆘🆘 제가 미감정병이 왔어요 🤪🌈💫 디자이너와 여러명에게 자랑하면서 만들었습니다 💅✨👑 재능낭비는 이런 식으로 하는겁니다 💯🔥🔥 오로지 심심해서 만든 사이트 🥱🍎🍎 ★彡&nbsp;&nbsp;&nbsp;&nbsp;</span></div></div>
   <div class="전광판"><h1 class="흐르기"><span class="글자">사과사과별</span></h1></div>
   <br>
@@ -730,8 +898,15 @@
         void 글자.offsetWidth; // 연속으로 눌러도 다시 돌게
         글자.classList.add('클릭돌기');
 
-        // 20% 확률로 사과가 화면 쪽으로 날아옴
-        if (Math.random() < 0.2) {
+        // 5% 확률로 전설의 짤이 날아옴, 20% 확률로 사과가 날아옴
+        var 뽑기 = Math.random();
+        if (뽑기 < 0.05) {
+          var 짤 = document.createElement('img');
+          짤.className = '날아오는짤';
+          짤.src = Math.random() < 0.5 ? 'zzal1.png' : 'zzal2.jpg';
+          document.body.appendChild(짤);
+          짤.addEventListener('animationend', function () { 짤.remove(); });
+        } else if (뽑기 < 0.25) {
           var 사과 = document.createElement('div');
           사과.className = '날아오는사과';
           사과.textContent = '🍎'; // 나중에 그림으로 바꿀 자리
@@ -911,7 +1086,9 @@
         var 끝 = 기록[기록.length - 1], 시간 = Math.max(16, 끝.t - 처음.t);
         var vx = (끝.x - 처음.x) / 시간, vy = (끝.y - 처음.y) / 시간;
         var 속도 = Math.sqrt(vx * vx + vy * vy);
-        var 던짐 = 끌었나 && 속도 > 4.5 && Math.sqrt(dx * dx + dy * dy) > Math.min(300, window.innerWidth * 0.45) && 지금 - 끝.t < 50;   // 진짜 세게 휙 던져야만
+        var 폰 = window.innerWidth <= 700;   // 폰은 손가락이라 판정 살살
+        var 던짐 = 끌었나 && 속도 > (폰 ? 1.2 : 4.5) && Math.sqrt(dx * dx + dy * dy) > (폰 ? 80 : Math.min(300, window.innerWidth * 0.45)) && 지금 - 끝.t < (폰 ? 150 : 50);   // 컴퓨터는 진짜 세게 휙
+        if (폰 && 제목줄나감()) 던짐 = true;   // 폰은 화면 밖으로 끌고 나가기만 해도 성공 (노잼 안 뜸)
         if (던짐 || 제목줄나감()) {
           if (!던짐) { vx = (기본x + dx) / 300 || 1; vy = (기본y + dy) / 300; 노잼(); }   // 화면 밖으로 끌고 나간 건 노잼 판정
           날리기(기본x + dx, 기본y + dy, vx, vy);
@@ -999,6 +1176,112 @@
         });
       });
     })();
+    // 가짜 광고: ✕로 닫기, 클릭하면 사과 백신 팝업, 가끔 저절로 팝업
+    (function () {
+      var C = document.getElementById('광고C');
+      var 수 = 3;
+      function 띄우기() {
+        if (!document.getElementById('안내').classList.contains('숨김')) return;   // 사용법 떠 있을 땐 참아줌
+        C.style.left = (10 + Math.random() * 50) + '%';
+        C.style.top = (15 + Math.random() * 40) + '%';
+        C.classList.remove('보임'); void C.offsetWidth; C.classList.add('보임');
+      }
+      document.querySelectorAll('.광고').forEach(function (광고) {
+        광고.querySelector('.광고닫기').addEventListener('click', function (e) {
+          e.stopPropagation(); 광고.style.display = 'none';
+        });
+        광고.addEventListener('click', 띄우기);
+      });
+      C.querySelector('.광고C닫기').addEventListener('click', function () { C.classList.remove('보임'); });
+      document.getElementById('치료').addEventListener('click', function () {
+        수 += 1;                                         // 치료할수록 사과가 늘어남
+        document.getElementById('사과수').textContent = 수;
+        띄우기();
+      });
+      setInterval(function () { if (Math.random() < 0.35) 띄우기(); }, 15000);
+    })();
+    // [Web발신] 알림: 10초마다 하나씩, 안 닫으면 위로 쌓임
+    (function () {
+      var 칸 = document.getElementById('웹발신칸');
+      function 알림() {
+        if (!document.getElementById('안내').classList.contains('숨김')) return;
+        if (칸.children.length >= 30) return;
+        var 창 = document.createElement('div');
+        창.className = '웹발신';
+        var 문자들 = [   // [제목, 정상, 깨진거] → 반반 확률로 정상 or 깨짐
+          ['[Web발신]',
+           '|£@£$당신을 초대하다 이곳☆&amp;@@♧£<br>=====~~사과사과 별~~~=====<br><a>#@-/-지금</a> 바로 입주!~;-%♡<br>+초대코드: 4PP1E-$4GW4',
+           '|£@£$당신을 초대�   하다 이곳☆&amp;@@♧£<br>=====~~사과□□사과 별~~~=====<br><a>#@-/-지금</a> 바로 입주!~;-%♡<br>+초대코드: 4PP1E-$4GW4'],
+          ['[국제발신]',
+           '내가 예약한 <a>7월 4일</a> 사과 티켓, 당신은 아직 사과사과별에 있습니까?저는 당신을 찾아가고 싶습니다+🍋‍🟩<u>L̲I̲M̲E̲</u>🍎: sagwa',
+           '내가 예약한 <a>7월 4일</a> 사과 티�    켓, 당신은 아직 사과사과별에 있�□니까?저는 당신을 찾아가고 싶습니다+🍋‍🟩<u>L̲I̲M̲E̲</u>🍎: sagwa'],
+          ['[Web발신]',
+           '(광고)사과사과별 고객님 귀하 의 미감 이 <a>{미감}</a> 남았습니다 지금 충전 하세요☆☆ 무료수신거부 080-사과-사과',
+           '(광고)사과사과별 고객님 귀하 의 미감 이 <a>{미감}</a> 남□�     습니다 지금 충전 하세요☆☆ 무료수신거부 080-사과-사과'],
+          ['[Web발신]',
+           '[사과택배] 고객님의 사과 1개 가 주소 불명 으로 반송 되었습니다. 주소 확인 후 재배송 신청: <a>sagwa.apple/수령</a>',
+           '[사과택배] 고객님의 사과 1개 가 주소 불�   으로 반송 되었□□다. 주소 확인 후 재배송 신청: <a>sagwa.apple/수령</a>'],
+          ['[국제발신]',
+           '엄마 나 사과야 폰 액정 깨져서 이 번호로 연락해 급하게 사과 3개만 보내줄수 있어? 이따 갚을게🍎',
+           '엄마 나 사과야 폰 액정 깨�    서 이 번호로 연락해 급하게 사과 3개만 보내줄수 □□어? 이따 갚을게🍎'],
+          ['[Web발신]',
+           '(광고)미감 등급 상관 없이 무서류 사과 대출☆ 당일 지급 한도 최대 사과 <a>999개</a> 상담: 080-사과-사과',
+           '(광고)미감 등급 상관 없이 무서류 사과 대�   ☆ 당일 지급 한도 최대 사과 <a>999개</a> 상□: 080-사과-사과']
+        ];
+        var 고른 = 문자들[Math.floor(Math.random() * 문자들.length)];
+        창.innerHTML = '<div class="웹발신제목"><span>' + 고른[0] + '</span><span class="웹발신닫기">✕</span></div>'
+          + '<div class="웹발신본문">' + (Math.random() < 0.5 ? 고른[1] : 고른[2]).replace('{미감}', ['-200%', '0%', '-0%'][Math.floor(Math.random() * 3)]) + '</div>';
+        창.style.rotate = (Math.random() * 14 - 7) + 'deg';   // 삐뚤빼뚤
+        창.style.translate = (Math.random() * 60 - 30) + 'px 0';
+        창.addEventListener('click', function () { 창.remove(); });   // 아무 데나 누르면 꺼짐
+        칸.appendChild(창);
+      }
+      setTimeout(알림, 6000);
+      setInterval(알림, 20000);
+    })();
+    // 위대한!/대단한! 스티커: 처음 누르면 짤, 누를수록 빨리 흔들리다 다섯 번째에 떨어짐
+    document.querySelectorAll('.도장').forEach(function (도장) {
+      var 횟수 = 0, 빠르기 = [1.2, 0.6, 0.3, 0.15, 0.08];   // 누를수록 더 미친듯이 흔들림
+      도장.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (도장.떨어지는중) return;
+        횟수 += 1;
+        if (횟수 === 1) {   // 처음 한 번만 짤
+          var 짤 = document.createElement('img');
+          짤.className = '날아오는짤';
+          짤.src = 'zzal1.png';
+          document.body.appendChild(짤);
+          짤.addEventListener('animationend', function () { 짤.remove(); });
+        }
+        if (횟수 < 빠르기.length) { 도장.style.animationDuration = 빠르기[횟수] + 's'; return; }
+        // 다섯 번째: 떨어져 나감
+        도장.떨어지는중 = true;
+        도장.style.animation = 'none';
+        도장.style.pointerEvents = 'none';
+        var 방향 = Math.random() < 0.5 ? -1 : 1;
+        도장.animate([
+          { translate: '0 0', rotate: '0deg', opacity: 1 },
+          { translate: (방향 * 40) + 'px -30px', rotate: (방향 * 30) + 'deg', opacity: 1, offset: 0.15 },
+          { translate: (방향 * 160) + 'px 1400px', rotate: (방향 * 540) + 'deg', opacity: 0.9 }
+        ], { duration: 1400, easing: 'cubic-bezier(.4,0,.9,.6)', fill: 'forwards' })
+          .onfinish = function () { 도장.remove(); };
+      });
+    });
+    // 고양이 광고: 처음엔 손그림, 누르면 야옹 + 사진 랜덤 / ✕ 누르면 사라짐
+    (function () {
+      var 광고 = document.getElementById('고양이광고'), 지금 = 0;
+      광고.querySelector('.고양이닫기').addEventListener('click', function (e) {
+        e.stopPropagation(); 광고.style.display = 'none';
+      });
+      광고.addEventListener('click', function (e) {
+        e.stopPropagation();
+        this.querySelector('.고양이제목').textContent = '야옹';
+        this.querySelector('.고양이글').textContent = '야옹 야옹 야옹 야옹';
+        var 새거; do { 새거 = 1 + Math.floor(Math.random() * 4); } while (새거 === 지금);
+        지금 = 새거;
+        var 냥 = this.querySelector('.고양이그림'); if (냥) 냥.src = 'cat' + 새거 + '.jpg';
+      });
+    })();
     // 어디든 클릭하면 별 터짐 + 클릭함! / 꾹 누르고 있으면 계속 터짐
     (function () {
       function 터뜨리기(x, y) {
@@ -1017,15 +1300,16 @@
         }
         var 글 = document.createElement('div');
         글.className = '클릭함';
-        글.textContent = '클릭함!';
+        글.textContent = 고양이누름 ? '야옹' : '그것은 클릭이 된!';
         글.style.left = (x / z) + 'px';
         글.style.top = (y / z) + 'px';
         document.body.appendChild(글);
         글.addEventListener('animationend', function () { 글.remove(); });
       }
-      var 지금x = 0, 지금y = 0, 반복 = null;
+      var 지금x = 0, 지금y = 0, 반복 = null, 고양이누름 = false;
       document.addEventListener('pointerdown', function (e) {
         지금x = e.clientX; 지금y = e.clientY;
+        if (e.target.closest && e.target.closest('#고양이광고')) 고양이누름 = true;   // 고양이 광고 한 번 누르면 그 뒤로 전부 야옹 (새로 들어오면 풀림)
         터뜨리기(지금x, 지금y);
         clearInterval(반복);
         반복 = setInterval(function () { 터뜨리기(지금x, 지금y); }, 250);
