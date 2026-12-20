@@ -763,7 +763,9 @@
       .광고 { transform: scale(0.45); transform-origin: left top; }
       .광고A { left: 0; bottom: 30px; transform: scale(0.5); transform-origin: left bottom; }
       .광고B { transform: scale(0.45); transform-origin: right top; }
-      .광고C { left: 5%; }
+      .광고C { width: min(300px, calc(100vw - 24px)); }
+      .광고C본문 { padding: 16px 12px 4px; font-size: 15px; }
+      .광고C작게 { font-size: 13px; }
     }
     /* 도장 스티커: 배너 테두리에 반쯤 걸쳐서 글씨 가림 */
     .도장 {
@@ -867,7 +869,7 @@
   </div>
   <div class="광고C" id="광고C">
     <div class="광고C제목"><span>경고 - 사과 백신 2006</span><span class="광고C닫기">X</span></div>
-    <div class="광고C본문"><span class="광고사과" style="--색:red;--크기:52px"><i></i><i></i></span><span>당신 의 컴퓨터 에서<br><b>사과 <em id="사과수">3</em>개 가 감지 됨!!</b></span></div>
+    <div class="광고C본문"><span class="광고사과" style="--색:red;--크기:52px"><i></i><i></i></span><span>당신 의 <span id="기기">컴퓨터</span> 에서<br><b>사과 <em id="사과수">3</em>개 가 감지 됨!!</b></span></div>
     <div class="광고C작게">지금 즉시 치료 하지 않으면<br>미감정병 에 걸립니다</div>
     <div class="광고C버튼" id="치료">지금 치료하기</div>
   </div>
@@ -904,6 +906,7 @@
     // 사과사과별 글씨를 누르면 두 바퀴 돌기
     document.querySelectorAll('.글자').forEach(function (글자) {
       글자.addEventListener('click', function () {
+        if (글자.dataset.끌림) return;   // 잡아서 끌었으면 도는 거 말고 던지기
         글자.classList.remove('클릭돌기');
         void 글자.offsetWidth; // 연속으로 눌러도 다시 돌게
         글자.classList.add('클릭돌기');
@@ -1124,9 +1127,17 @@
       var 타이머 = null, 더떨림 = null;
 
       var 판 = document.querySelector('.전광판');
+      var 잡음 = false, 끄는중 = false, 날아가는중 = false;
+      var 처음x = 0, 처음y = 0, 지금x = 0, 지금y = 0, 발자국 = [];
+      function 배율() { return window.화면배율 || 1; }
+
       글자.addEventListener('pointerdown', function (e) {
         e.preventDefault();
+        if (날아가는중) return;
         try { 글자.setPointerCapture(e.pointerId); } catch (x) {}
+        잡음 = true; 끄는중 = false;
+        처음x = e.clientX; 처음y = e.clientY; 지금x = 0; 지금y = 0;
+        발자국 = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
         흐름들().forEach(function (a) { a.playbackRate = 1; });
         판.classList.add('잡힘');                            // 잡힌 그 자리에 고정
         글자.classList.add('떨림');                          // 잡히자마자 바들바들
@@ -1137,17 +1148,93 @@
         }, 2000);
       });
 
-      function 놓기() {
-        if (!판.classList.contains('잡힘')) return;
-        clearTimeout(타이머);
-        타이머 = null;
+      // 잡은 채로 끌면 따라옴 (끌려가면서도 계속 바들바들)
+      글자.addEventListener('pointermove', function (e) {
+        if (!잡음 || 날아가는중) return;
+        var 거리x = e.clientX - 처음x, 거리y = e.clientY - 처음y;
+        if (!끄는중 && Math.abs(거리x) + Math.abs(거리y) > 8) 끄는중 = true;
+        if (!끄는중) return;
+        지금x = 거리x / 배율(); 지금y = 거리y / 배율();
+        글자.style.translate = 지금x + 'px ' + 지금y + 'px';
+        var t = performance.now();
+        발자국.push({ x: e.clientX, y: e.clientY, t: t });
+        while (발자국.length > 2 && t - 발자국[0].t > 90) 발자국.shift();   // 최근 0.09초만 보고 던진 속도 계산
+      });
+
+      function 원래대로() {
+        clearTimeout(타이머); 타이머 = null;
         clearTimeout(더떨림);
         글자.classList.remove('발악', '떨림', '더떨림');
+      }
+      function 다시출발() {
         판.classList.remove('잡힘');                         // 놓으면 다시 출발
         흐름들().forEach(function (a) { a.playbackRate = 0.25; });   // 살짝 슬로우
         setTimeout(function () {
           흐름들().forEach(function (a) { a.playbackRate = 1; }); // 다시 원래 속도
         }, 900);
+      }
+      function 말풍선(x, y, 말) {
+        var 글 = document.createElement('div');
+        글.className = '클릭함';
+        글.textContent = 말;
+        글.style.left = (x / 배율()) + 'px';
+        글.style.top = (y / 배율()) + 'px';
+        document.body.appendChild(글);
+        글.addEventListener('animationend', function () { 글.remove(); });
+      }
+
+      function 놓기(e) {
+        if (!잡음) return;
+        잡음 = false;
+        원래대로();
+        if (!끄는중) { 다시출발(); return; }                  // 그냥 꾹 눌렀다 뗀 거면 원래대로
+
+        글자.dataset.끌림 = '1';                              // 뒤따라오는 클릭(두 바퀴) 막기
+        setTimeout(function () { delete 글자.dataset.끌림; }, 0);
+
+        var a = 발자국[0], b = 발자국[발자국.length - 1];
+        var 시간 = Math.max(16, b.t - a.t);
+        var 속x = (b.x - a.x) / 배율() / 시간, 속y = (b.y - a.y) / 배율() / 시간;   // px/ms
+        var 속도 = Math.sqrt(속x * 속x + 속y * 속y);
+
+        if (속도 < 0.6 || performance.now() - b.t > 120) {
+          // 약하게 놓으면 고무줄처럼 제자리로 띠용
+          var 돌아옴 = 글자.animate([
+            { translate: 지금x + 'px ' + 지금y + 'px' },
+            { translate: (-지금x * 0.15) + 'px ' + (-지금y * 0.15) + 'px', offset: 0.6 },
+            { translate: '0px 0px' }
+          ], { duration: 380, easing: 'ease-out' });
+          글자.style.translate = '';
+          돌아옴.onfinish = 다시출발;
+          return;
+        }
+
+        // 세게 던지면: 던진 방향으로 빙글빙글 돌면서 저 뒤로 쪼그라들며 날아감
+        날아가는중 = true;
+        글자.style.pointerEvents = 'none';
+        var 멀리 = 1.6 + Math.min(속도, 4) * 0.5;
+        var 끝x = 지금x + 속x * 500 * 멀리, 끝y = 지금y + 속y * 500 * 멀리;
+        var 바퀴 = (속x >= 0 ? 1 : -1) * (540 + Math.min(속도, 4) * 360);
+        var 날기 = 글자.animate([
+          { translate: 지금x + 'px ' + 지금y + 'px', scale: 1, rotate: '0deg', opacity: 1 },
+          { translate: 끝x + 'px ' + 끝y + 'px', scale: 0.05, rotate: 바퀴 + 'deg', opacity: 0.2 }
+        ], { duration: 750, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
+        글자.style.translate = '';
+        if (e && e.clientX) 말풍선(e.clientX, e.clientY, '퉤');
+        날기.onfinish = function () {
+          // 반짝 하고 저 멀리 별이 됨 ☆
+          var r = 글자.getBoundingClientRect();
+          말풍선(r.left + r.width / 2, r.top + r.height / 2, '☆반짝');
+          글자.style.opacity = '0';
+          날기.cancel();
+          setTimeout(function () {
+            흐름들().forEach(function (an) { an.currentTime = 0; });   // 처음부터 다시 흘러옴
+            글자.style.opacity = '';
+            글자.style.pointerEvents = '';
+            날아가는중 = false;
+            다시출발();
+          }, 1400);
+        };
       }
       글자.addEventListener('pointerup', 놓기);
       글자.addEventListener('pointercancel', 놓기);
@@ -1192,9 +1279,17 @@
       var 수 = 3;
       function 띄우기() {
         if (!document.getElementById('안내').classList.contains('숨김')) return;   // 사용법 떠 있을 땐 참아줌
-        C.style.left = (10 + Math.random() * 50) + '%';
-        C.style.top = (15 + Math.random() * 40) + '%';
+        var 폰 = innerWidth <= 700;
+        C.querySelector('.광고C제목 span').textContent = 폰 ? '경고 - 사과 백신 모바일 2006' : '경고 - 사과 백신 2006';
+        document.getElementById('기기').textContent = 폰 ? '휴대폰' : '컴퓨터';
         C.classList.remove('보임'); void C.offsetWidth; C.classList.add('보임');
+        if (폰) {   // 폰: 화면 밖으로 안 삐져나가게, 남는 자리 안에서만 랜덤
+          C.style.left = (8 + Math.random() * Math.max(0, innerWidth - C.offsetWidth - 16)) + 'px';
+          C.style.top = (8 + Math.random() * Math.max(0, innerHeight - C.offsetHeight - 16)) + 'px';
+        } else {    // 데스크톱: 원래대로
+          C.style.left = (10 + Math.random() * 50) + '%';
+          C.style.top = (15 + Math.random() * 40) + '%';
+        }
       }
       document.querySelectorAll('.광고').forEach(function (광고) {
         광고.querySelector('.광고닫기').addEventListener('click', function (e) {
