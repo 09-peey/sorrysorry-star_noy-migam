@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>광고 시청 중 (사과사과별)</title>
+  <style>
+    html, body {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><text x='0' y='32' font-size='32'>🍎</text></svg>") 8 8, auto;
+    }
+    body {
+      margin: 0; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: #111;
+      font-family: 굴림, Gulim, "Nanum Gothic", sans-serif;
+      user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    .화면 {
+      position: relative; width: 720px; max-width: 94vw; aspect-ratio: 16 / 9;
+      background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta, red);
+      background-size: 400% 100%; animation: 무지개 4s linear infinite;
+      border: 4px ridge #888; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    @keyframes 무지개 { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+    .광고표시 { position: absolute; left: 8px; top: 8px; background: yellow; color: black; font-size: 13px; font-weight: bold; padding: 2px 6px; }
+    .큰글 {
+      font-size: clamp(22px, 5vw, 44px); font-weight: bold; color: #00ff00;
+      -webkit-text-stroke: 2px magenta; paint-order: stroke fill; padding: 0 20px;
+      animation: 부들 0.12s linear infinite;
+    }
+    .작은글 { margin-top: 12px; font-size: clamp(14px, 2.6vw, 22px); color: white; -webkit-text-stroke: 1px black; paint-order: stroke fill; padding: 0 20px; }
+    .그림 { font-size: clamp(40px, 9vw, 80px); animation: 빙글 1.5s linear infinite; }
+    @keyframes 부들 { 0%,100% { transform: translate(0,0); } 25% { transform: translate(-2px,1px) rotate(-1deg); } 75% { transform: translate(2px,-1px) rotate(1deg); } }
+    @keyframes 빙글 { to { transform: rotate(360deg); } }
+    .진행 { position: absolute; left: 0; bottom: 0; height: 6px; width: 0; background: yellow; transition: width 1s linear; }
+    .건너뛰기 {
+      position: absolute; right: 0; bottom: 22px; min-width: 150px;
+      background: rgba(0,0,0,0.75); color: white; border: 1px solid #ccc; border-right: 0;
+      font-size: 16px; padding: 10px 16px; text-align: left;
+    }
+    .건너뛰기.됨 { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><text x='0' y='32' font-size='32'>🍏</text></svg>") 8 8, pointer; background: rgba(0,0,0,0.9); }
+    .건너뛰기.됨:hover { background: #333; }
+    .건너뛰기.부들 { animation: 부들 0.08s linear 6; }
+    .아래글 { position: fixed; bottom: 14px; left: 0; right: 0; text-align: center; color: #888; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="화면">
+    <span class="광고표시">광고</span>
+    <div class="그림" id="그림">🍎</div>
+    <div class="큰글" id="큰글"></div>
+    <div class="작은글" id="작은글"></div>
+    <div class="진행" id="진행"></div>
+    <div class="건너뛰기" id="건너뛰기"><b id="초">5</b>초 후 건너뛰기 가능</div>
+  </div>
+  <div class="아래글">광고 를 시청 하는 동안 당신 의 기기 에 사과 가 번식 중 입니다</div>
+  <script>
+    // 광고 내용 랜덤
+    var 광고들 = [
+      ['🍀', '이 메세지를 클릭하신 당신! 운이없군요.', '광고 를 끝까지 보셔야 합니다 ㅋ'],
+      ['👁️🍎👁️', '의사 들이 싫어하는 이 사과 의 비밀?!', '하루 한 개 면 미감 이 돌아옵니다 (거짓말)'],
+      ['💎', '사과사과별 프리미엄', '월 0원 에 미감 무제한 충전 ☆☆ 지금 가입 하세요 (가입 버튼 없음)'],
+      ['📞', '지금 전화 주세요!!', '080-사과-사과 상담원 이 대기 중 입니다 (아무도 없음)']
+    ];
+    var 고른 = 광고들[Math.floor(Math.random() * 광고들.length)];
+    document.getElementById('그림').textContent = 고른[0];
+    document.getElementById('큰글').textContent = 고른[1];
+    document.getElementById('작은글').textContent = 고른[2];
+
+    // 광고 보는 동안 백신에 사과가 번식함
+    var 사과수 = (parseInt(sessionStorage.getItem('사과수'), 10) || 3) + 3 + Math.floor(Math.random() * 7);
+    sessionStorage.setItem('사과수', 사과수);
+
+    var 버튼 = document.getElementById('건너뛰기');
+    var 진행 = document.getElementById('진행');
+    var 지난 = 0, 전체 = 5;
+
+    function 세기(초, 끝나면) {
+      var 남은 = 초;
+      버튼.innerHTML = '<b>' + 남은 + '</b>초 후 건너뛰기 가능';
+      var t = setInterval(function () {
+        남은--; 지난++;
+        진행.style.width = Math.min(100, 지난 / 전체 * 100) + '%';
+        if (남은 > 0) 버튼.innerHTML = '<b>' + 남은 + '</b>초 후 건너뛰기 가능';
+        else { clearInterval(t); 끝나면(); }
+      }, 1000);
+    }
+    function 진짜건너뛰기() {
+      버튼.textContent = '건너뛰기 ▶';
+      버튼.classList.add('됨');
+      진행.style.width = '100%';
+      버튼.onclick = function () { location.href = 'index.html'; };
+    }
+
+    세기(5, function () {
+      if (Math.random() < 0.5) {
+        // 건너뛰기 (아님): 눌러도 안 넘어감, 6초 버티면 진짜 건너뛰기
+        버튼.textContent = '건너뛰기 (아님)';
+        버튼.classList.add('됨');
+        버튼.onclick = function () {
+          버튼.textContent = '아니라니까요';
+          버튼.classList.remove('부들'); void 버튼.offsetWidth; 버튼.classList.add('부들');
+          setTimeout(function () { if (!버튼.dataset.끝) 버튼.textContent = '건너뛰기 (아님)'; }, 700);
+        };
+        전체 = 11;
+        setTimeout(function () { 버튼.dataset.끝 = '1'; 진짜건너뛰기(); }, 6000);
+        var 남은 = 6, t = setInterval(function () {
+          지난++; 진행.style.width = Math.min(100, 지난 / 전체 * 100) + '%';
+          if (--남은 <= 0) clearInterval(t);
+        }, 1000);
+      } else {
+        // 15초로 늘어남
+        전체 = 20;
+        버튼.classList.add('부들');
+        세기(15, 진짜건너뛰기);
+      }
+    });
+  </script>
+</body>
+</html>

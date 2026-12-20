@@ -751,6 +751,7 @@
       box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
     }
     .광고C.보임 { display: block; animation: 어디가 0.25s ease-out; }
+    .광고C제목 { touch-action: none; }   /* 제목줄 잡고 이리저리 흔들기 */
     .광고C제목 { display: flex; justify-content: space-between; align-items: center; background: #000080; color: white; font-size: 14px; font-weight: bold; padding: 3px 4px 3px 8px; }
     .광고C닫기 { background: #c0c0c0; color: black; border: 2px outset white; padding: 0 5px; font-size: 12px; cursor: pointer; }
     .광고C본문 { display: flex; align-items: center; gap: 14px; padding: 22px 16px 6px; font-size: 17px; }
@@ -763,9 +764,12 @@
       .광고 { transform: scale(0.45); transform-origin: left top; }
       .광고A { left: 0; bottom: 30px; transform: scale(0.5); transform-origin: left bottom; }
       .광고B { transform: scale(0.45); transform-origin: right top; }
-      .광고C { width: min(300px, calc(100vw - 24px)); }
-      .광고C본문 { padding: 16px 12px 4px; font-size: 15px; }
-      .광고C작게 { font-size: 13px; }
+      .광고C { width: min(210px, calc(100vw - 24px)); }   /* 폰: 사과 백신 작게 */
+      .광고C제목 { font-size: 11px; padding: 2px 3px 2px 6px; }
+      .광고C본문 { padding: 10px 8px 2px; font-size: 12px; gap: 8px; }
+      .광고C본문 .광고사과 { --크기: 32px !important; }
+      .광고C작게 { font-size: 11px; padding: 4px; }
+      .광고C버튼 { width: 120px; font-size: 13px; padding: 5px; margin: 6px auto 10px; }
     }
     /* 도장 스티커: 배너 테두리에 반쯤 걸쳐서 글씨 가림 */
     .도장 {
@@ -827,7 +831,7 @@
     .고양이그림 { width: 180px; height: 180px; object-fit: cover; margin: 6px 0; border: 3px solid deeppink; display: block; margin-left: auto; margin-right: auto; }
     .고양이대체 { font-size: 110px; line-height: 150px; }
     .고양이글 { font-size: 15px; }
-    @media (max-width: 700px) { .고양이광고 { transform: scale(0.55); transform-origin: right top; top: 90px; } }
+    @media (max-width: 700px) { .고양이광고 { transform: scale(0.38); transform-origin: right top; top: 150px; right: 6px; } }   /* 폰: 사과사과별 안 가리게 더 작게, 전광판 아래로 */
   </style>
   <script>
     // 화면 크기 맞춤: 컴퓨터는 67% 배율 기준, 폰은 조금 더 작게
@@ -988,7 +992,7 @@
       var 잡는중 = false, 시작x = 0, 시작y = 0, dx = 0, dy = 0, 기록 = [];
       var 기본x = 0, 기본y = 0;                               // 순간이동한 위치
       // 2페이지에서 "처음으로"로 돌아오면 사용법 안 띄움
-      if (document.referrer.indexOf('page2') !== -1) 안내.classList.add('숨김');
+      if (document.referrer.indexOf('page2') !== -1 || document.referrer.indexOf('ad.html') !== -1) 안내.classList.add('숨김');   // 광고 보고 와도 사용법 안 띄움
       // 구석 ? 버튼 누르면 사용법 다시
       document.getElementById('물음표').addEventListener('click', function () {
         상자.getAnimations().forEach(function (a) { a.cancel(); });
@@ -1276,7 +1280,8 @@
     // 가짜 광고: ✕로 닫기, 클릭하면 사과 백신 팝업, 가끔 저절로 팝업
     (function () {
       var C = document.getElementById('광고C');
-      var 수 = 3;
+      var 수 = parseInt(sessionStorage.getItem('사과수'), 10) || 3;   // 광고 보고 오면 늘어난 채로 유지
+      document.getElementById('사과수').textContent = 수;
       function 띄우기() {
         if (!document.getElementById('안내').classList.contains('숨김')) return;   // 사용법 떠 있을 땐 참아줌
         var 폰 = innerWidth <= 700;
@@ -1296,15 +1301,60 @@
           e.stopPropagation(); 광고.style.display = 'none';
           setTimeout(function () { 광고.style.display = ''; }, 8000);   // 긴 배너는 8초 뒤 부활
         });
-        광고.addEventListener('click', 띄우기);
+        광고.addEventListener('click', function () {
+          if (Math.random() < 0.25) { location.href = 'ad.html'; return; }   // 25% 확률로 진짜 광고 보고 와야 함
+          띄우기();
+        });
       });
       C.querySelector('.광고C닫기').addEventListener('click', function () { C.classList.remove('보임'); });
+      // 백신 창 제목줄 잡고 흔들기: 끄는 방향으로 기울고, 놓으면 띠용띠용 제자리
+      (function () {
+        var 제목 = C.querySelector('.광고C제목');
+        var 잡음 = false, 잡은x = 0, 잡은y = 0, 전x = 0, 전t = 0, 기울기 = 0;
+        제목.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('.광고C닫기')) return;
+          e.preventDefault();
+          var z = window.화면배율 || 1, r = C.getBoundingClientRect();
+          C.getAnimations().forEach(function (a) { a.cancel(); });
+          C.style.left = (r.left / z) + 'px'; C.style.top = (r.top / z) + 'px';
+          잡은x = e.clientX / z - r.left / z; 잡은y = e.clientY / z - r.top / z;
+          전x = e.clientX; 전t = performance.now(); 잡음 = true;
+          try { 제목.setPointerCapture(e.pointerId); } catch (x) {}
+        });
+        제목.addEventListener('pointermove', function (e) {
+          if (!잡음) return;
+          var z = window.화면배율 || 1, t = performance.now();
+          C.style.left = (e.clientX / z - 잡은x) + 'px';
+          C.style.top = (e.clientY / z - 잡은y) + 'px';
+          var 속도 = (e.clientX - 전x) / Math.max(8, t - 전t);          // 빨리 흔들수록 더 기울어짐
+          기울기 = 기울기 * 0.6 + Math.max(-35, Math.min(35, 속도 * 12)) * 0.4;
+          C.style.rotate = 기울기 + 'deg';
+          전x = e.clientX; 전t = t;
+        });
+        function 놓기() {
+          if (!잡음) return;
+          잡음 = false;
+          C.animate([
+            { rotate: 기울기 + 'deg' }, { rotate: (-기울기 * 0.6) + 'deg' },
+            { rotate: (기울기 * 0.3) + 'deg' }, { rotate: (-기울기 * 0.1) + 'deg' }, { rotate: '0deg' }
+          ], { duration: 600, easing: 'ease-out' });
+          C.style.rotate = ''; 기울기 = 0;
+        }
+        제목.addEventListener('pointerup', 놓기);
+        제목.addEventListener('pointercancel', 놓기);
+      })();
       document.getElementById('치료').addEventListener('click', function () {
         수 += 1;                                         // 치료할수록 사과가 늘어남
+        sessionStorage.setItem('사과수', 수);
         document.getElementById('사과수').textContent = 수;
         띄우기();
       });
       setInterval(function () { if (Math.random() < 0.35) 띄우기(); }, 15000);
+      // 광고 보고 돌아오면 사과 늘어난 거 바로 보여 줌
+      if (document.referrer.indexOf('ad.html') !== -1) setTimeout(function () {
+        var 안내창 = document.getElementById('안내'); 안내창.classList.add('숨김');
+        띄우기();
+      }, 800);
     })();
     // [Web발신] 알림: 10초마다 하나씩, 안 닫으면 위로 쌓임
     (function () {
@@ -1339,7 +1389,22 @@
           + '<div class="웹발신본문">' + (Math.random() < 0.5 ? 고른[1] : 고른[2]).replace('{미감}', ['-200%', '0%', '-0%'][Math.floor(Math.random() * 3)]) + '</div>';
         창.style.rotate = (Math.random() * 14 - 7) + 'deg';   // 삐뚤빼뚤
         창.style.translate = (Math.random() * 60 - 30) + 'px 0';
-        창.addEventListener('click', function () { 창.remove(); 버튼확인(); });   // 아무 데나 누르면 꺼짐
+        창.addEventListener('click', function () {   // 아무 데나 누르면 꺼짐
+          if (창.광고중) return;                      // 광고 나오는 동안은 눌러도 안 꺼짐
+          if (Math.random() < 0.12) {                // 12% 확률: 저런... 메세지 광고 3초 보고 꺼짐
+            창.광고중 = true;
+            var 초 = 3;
+            창.innerHTML = '<div class="웹발신제목"><span>[광고] (<b class="광고초">3</b>)</span><span>🍎</span></div>'
+              + '<div class="웹발신본문">저러언... 당신은 운이 없군요오...\n사과가 당신에게 인사합니다. 🍎👋</div>';
+            var t = setInterval(function () {
+              초--;
+              if (초 > 0) { 창.querySelector('.광고초').textContent = 초; return; }
+              clearInterval(t); 창.remove(); 버튼확인();
+            }, 1000);
+            return;
+          }
+          창.remove(); 버튼확인();
+        });
         칸.appendChild(창);
         버튼확인();
       }

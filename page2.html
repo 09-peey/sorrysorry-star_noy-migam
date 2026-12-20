@@ -34,19 +34,35 @@
     .세기 { font-size: 22px; font-weight: bold; margin-top: 18px; color: #000080; }
     .세기 b { font-size: 40px; color: red; animation: 깜빡 0.5s steps(1) infinite; }
     @keyframes 깜빡 { 50% { opacity: 0; } }
+    .이스터 { margin-top: 18px; font-size: 13px; color: #555; }
+    .처음으로 { display: inline-block; margin-top: 18px; padding: 8px 28px; background: #c0c0c0; color: black; border: 3px outset white; font-size: 18px; text-decoration: none; }
+    .처음으로:active { border-style: inset; }
   </style>
 </head>
 <body>
   <div class="창">
     <div class="제목"><span>⚠️ 사과사과별.exe</span><span>✕</span></div>
     <div class="본문">
-      <h1>서버 연결이 끊어졌습니다</h1>
-      <div class="작게">(아님)</div>
-      <div class="개발중">2페이지는 (개발중) 입니다</div>
-      <div class="세기"><b id="초">5</b>초 후 되돌아감</div>
+      <h1 id="큰글">2페이지는 개발중 입니다</h1>
+      <div class="작게" id="작은글">조금만 기다려 주세요 (안 기다려도 됨)</div>
+      <div class="개발중" id="노란띠" style="display:none">2페이지는 (개발중) 입니다</div>
+      <div class="세기" id="세기" style="display:none"><b id="초">5</b>초 후 되돌아감</div>
+      <div class="이스터" id="이스터">1페이지의 모든 이스터에그는 찾으셨나요?</div>
+      <a class="처음으로" id="처음으로" href="index.html">처음으로</a>
     </div>
   </div>
   <script>
+    // 25% 확률로만 서버 끊김 (아님), 나머지는 그냥 개발중
+    if (Math.random() < 0.25) {
+      document.getElementById('큰글').textContent = '서버 연결이 끊어졌습니다';
+      document.getElementById('작은글').textContent = '(아님)';
+      document.getElementById('노란띠').style.display = '';
+      document.getElementById('세기').style.display = '';
+      document.getElementById('처음으로').style.display = 'none';
+      document.getElementById('이스터').style.display = 'none';
+      시작();
+    }
+    function 시작() {
     var 남은 = 5;
     var 칸 = document.getElementById('초');
     var 타이머 = setInterval(function () {
@@ -54,6 +70,7 @@
       칸.textContent = 남은;
       if (남은 <= 0) { clearInterval(타이머); location.href = 'index.html'; }
     }, 1000);
+    }
   </script>
 </body>
 </html>
